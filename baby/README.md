@@ -44,9 +44,10 @@ and _token budgets_ for each individual training phase.
 All token counts are in terms of the
 [OpenEuroLLM 256k Tokenizer](https://huggingface.co/openeurollm/tokenizer-256k) (sometimes called `v1`).
 
-The tables below provide high-level breakdowns by languages and dataset parts;
-these counts can also be explored interactively and further broken down by
-individual data types.
+The tables below provide high-level breakdowns by languages and dataset parts.
+From the Prelude dashboard, these counts can also be
+[explored interactively](https://openeurollm.eu/prelude/data/pretraining),
+for example further broken down by individual data types.
 More detailed statistics are available in machine-readable form for the
 [warmup–stable stage](mix/stable.csv), and will be provided for annealing and
 context extension over the next few weeks.
