@@ -3,11 +3,11 @@
 # -*- coding: utf-8; -*-
 
 #
-# ./flag/etc/plan.py --horizon $(echo "8*10^12/0.976915" | bc) --budget --format , \
+# ./flag/etc/plan.py --horizon 8e12 --normalize --budget --format , \
 #   baby/prelude/stable.txt | ( IFS= read -r head; echo ${head}; sort ) \
 # > baby/prelude/stable.csv
 #
-# ./flag/etc/plan.py --horizon $(echo "8*10^12/0.976915" | bc) --budget --format , \
+# ./flag/etc/plan.py --horizon 2e12 --normalize --budget --format , \
 #   baby/prelude/decay.txt | ( IFS= read -r head; echo ${head}; sort ) \
 # > baby/prelude/decay.csv
 #
@@ -51,6 +51,7 @@ def main():
 
   parser = argparse.ArgumentParser(description = "Maintenance of OpenEuroLLM Training Data Collection");
   parser.add_argument("--horizon", type = lambda _: int(float(_)), default = 15e12);
+  parser.add_argument("--normalize", action = "store_true", default = False);
   parser.add_argument("--pattern", type = str, default = None);
   parser.add_argument("--counts", type = str, default = None);
   parser.add_argument("--format", type = str, default = "plain");
@@ -159,7 +160,13 @@ def main():
                        "tags": summarize_tags(metadata, dataset, part),
                        "ratio": ratio, "active": active,
                        "counts": counts};
-      
+
+  if arguments.normalize:
+    total = sum(_["ratio"] for _ in mix.values());
+    if total != 1:
+      for entry in mix.values():
+        entry["ratio"] = entry["ratio"] / total;
+  
   if arguments.test:
     datasets = set();
     for path, data in mix.items():
@@ -327,7 +334,7 @@ def main():
         b = math.ceil(arguments.horizon * data["ratio"]);
         part = data["part"];
         if part != "": part = "`" + part + "`";
-        print("| `{}` | {} | {:,} | {:,} | {:.1f} | {:,} | {:.1f} | {:.1f} |"
+        print("| `{}` | {} | {:,} | {:,} | {:.1f} | {:,} | {:.1f} | {:.2f} |"
               "".format(data["dataset"], part,
                         s, r, r / s * 100, b, b / r * 100,
                         b / arguments.horizon * 100));
