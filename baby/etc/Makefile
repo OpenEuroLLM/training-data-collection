@@ -14,8 +14,17 @@ clean:
 	find . -name .\*.counts.json | xargs rm;
 	find . -name .\*.md5 | xargs rm;
 
-mix/stable.csv: mix/stable.txt etc/plan.py
-	./flag/etc/plan.py --horizon $$(echo "8*10^12/0.976915" | bc) --budget --format , \
-	  baby/mix/stable.txt | ( IFS= read -r head; echo $${head}; sort ) \
-	> $@;
+prelude/stable.csv: prelude/stable.txt etc/plan.py
+	( \
+	  cd ..; \
+	  ./flag/etc/plan.py --horizon 8e12 --normalize --budget --format , \
+	    baby/prelude/stable.txt | ( IFS= read -r head; echo $${head}; sort ) \
+	) > $@;
+
+prelude/decay.csv: prelude/decay.txt ../flag/etc/plan.py
+	( \
+	  cd ..; \
+	  ./flag/etc/plan.py --horizon 2e12 --normalize --budget --format , \
+	    baby/prelude/decay.txt | ( IFS= read -r head; echo $${head}; sort ) \
+	) > $@;
 
