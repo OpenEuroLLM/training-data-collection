@@ -49,7 +49,7 @@ From the Prelude dashboard, these counts can also be
 [explored interactively](https://openeurollm.eu/prelude/data/pretraining),
 for example further broken down by individual data types.
 More detailed statistics are available in machine-readable form for the
-[warmup–stable](prelude/stable.csv) and [annealing](prelude/decay.csv) phases,
+[warmup–stable](prelude/stable.csv) and [decay](prelude/decay.csv) (annealing) phases,
 and will be provided for context extension over the next few weeks.
 
 <details>
