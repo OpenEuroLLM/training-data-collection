@@ -3,11 +3,14 @@
 # -*- coding: utf-8; -*-
 
 #
-# ./flag/etc/plan.py --budget --horizon 8e12 --format , \
-#   baby/pretraining.txt | ( IFS= read -r head; echo ${head}; sort ) \
-# > baby/pretraining.csv
+# ./flag/etc/plan.py --horizon $(echo "8*10^12/0.976915" | bc) --budget --format , \
+#   baby/prelude/stable.txt | ( IFS= read -r head; echo ${head}; sort ) \
+# > baby/prelude/stable.csv
 #
-
+# ./flag/etc/plan.py --horizon $(echo "8*10^12/0.976915" | bc) --budget --format , \
+#   baby/prelude/decay.txt | ( IFS= read -r head; echo ${head}; sort ) \
+# > baby/prelude/decay.csv
+#
 from collections import Counter;
 import argparse;
 import glob;
@@ -33,7 +36,7 @@ def summarize_counts(path, argument):
 
 def summarize_tags(metadata, dataset, part):
   def setify(dictionary, key):
-    if key not in dictionary: return set();
+    if dictionary is None or key not in dictionary: return set();
     _ = dictionary[key];
     if isinstance(_, list): return set(_);
     else: return {_};
@@ -126,7 +129,7 @@ def main():
           dataset = re.sub(r"/megatron-lm.*", "", path);
           part = re.sub(r".+/megatron-lm/?", "", path);
           metadata = os.path.join(dataset, "metadata.yaml");
-          language = "";
+          language = "none";
           if not os.path.isfile(metadata):
             if not arguments.quiet:
               print("plan.py(): no metadata for {}/{}."
@@ -134,8 +137,10 @@ def main():
           else:
             with open(metadata, encoding = "utf-8") as _:
               metadata = yaml.safe_load(_);
-              language = metadata.get("language", "");
-              if language is None: language = "";
+              language = metadata.get("language", None);
+              if language is None:
+                if "release" in metadata and part in metadata["release"]:
+                  language = metadata["release"][part].get("language", "none");
               elif language.startswith("~"):
                 _ = re.search(language[1:], part);
                 if _ is not None and len(_.groups()) >= 1:
