@@ -225,7 +225,7 @@ def main():
                     "".format(i, j, dataset + "/" + part), file = sys.stderr);
               
   if arguments.budget:
-    languages = dict();
+    languages = dict(); totals = {"s": 0, "r": 0, "b": 0};
     if arguments.format == ",":
       print("dataset,part,language,tags,budget,usage"
             ",source tokens,source documents,source length"
@@ -234,8 +234,8 @@ def main():
             ",release tokens,release documents,release length"
             ",token reduction,document reduction");
     elif arguments.format == "md":
-      print("| **Dataset** | **Part** | **Source Tokens** | **Release Tokens** | **%**| **Token Budget** | **%** |\n"
-            "|-------------|----------|------------------:|-------------------:|-----:|-----------------:|------:|");
+      print("| **Dataset** | **Part** | **Source Tokens** | **Release Tokens** | **%**| **Token Budget** | **%** | **Share** |\n"
+            "|-------------|----------|------------------:|-------------------:|-----:|-----------------:|------:|----------:|");
     for path, data in mix.items():
       if not data["active"]: continue;
       counts = data["counts"];
@@ -327,13 +327,15 @@ def main():
         b = math.ceil(arguments.horizon * data["ratio"]);
         part = data["part"];
         if part != "": part = "`" + part + "`";
-        print("| `{}` | {} | {:,} | {:,} | {:.1f} | {:,} | {:.1f} |"
+        print("| `{}` | {} | {:,} | {:,} | {:.1f} | {:,} | {:.1f} | {:.1f} |"
               "".format(data["dataset"], part,
-                        s, r, r / s * 100, b, b / r * 100));
+                        s, r, r / s * 100, b, b / r * 100,
+                        b / arguments.horizon * 100));
+        totals["s"] += s;
+        totals["r"] += r;
+        totals["b"] += b;
         l = data["language"];
-        if l == "":
-          for _ in {"code", "math"}:
-            if _ in data["tags"]: l = _;
+        if l in {None, ""}: l = "none";
         if l in languages:
           languages[l]["s"] += s;
           languages[l]["r"] += r;
@@ -342,6 +344,11 @@ def main():
           languages[l] = {"l": l, "s": s, "r": r, "b": b};
 
     if arguments.format == "md":
+      s = totals["s"]; r = totals["r"]; b = totals["b"];
+      print("| **Total** | | {:,} | {:,} | {:.1f} | {:,} | {:.1f} | {:.1f} |\n"
+            "".format(s, r, r / s * 100, b, b / r * 100,
+                      b / arguments.horizon * 100));
+      
       print("| **Language** | **Source Tokens** | **Release Tokens** | **%**| **Token Budget** | **%** | **Share** |\n"
             "|--------------|------------------:|-------------------:|-----:|-----------------:|------:|----------:|");
       n = sum(_["b"] for _ in languages.values());
