@@ -1,5 +1,4 @@
-name: Fine Opus filtered 0.4
-tokenizer: /scratch/project_465002530/users/pyysalos/tokenizers/openeurollm/tokenizer-256k
+name: Fine Opus Filtered 0.4
 suffix: .jsonl.zst
 #
 parallel:

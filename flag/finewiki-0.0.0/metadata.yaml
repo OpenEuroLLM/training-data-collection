@@ -1,9 +1,10 @@
-name: Fine Wiki
+name: FineWiki
 catalogue: finewiki/0.0.0
-tokenizer: /scratch/project_465002530/users/pyysalos/tokenizers/openeurollm/tokenizer-256k
 suffix: .jsonl.zst
 id: id
 text: text
+language: ~([a-z]{3}_[A-Z][a-z]{3})
+tags: [wiki]
 #
 release:
   default:

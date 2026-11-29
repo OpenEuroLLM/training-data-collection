@@ -3,6 +3,8 @@ catalogue: starcoder/0.0.0/data
 suffix: .jsonl.zst
 id: id
 text: content
+language: none
+tags: [code]
 #
 megatron-lm:
   default:

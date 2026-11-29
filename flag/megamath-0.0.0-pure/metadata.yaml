@@ -1,8 +1,10 @@
-name: Mega math
-catalogue: finemath/0.0.0/data
+name: MegaMath
+catalogue: megamath/0.0.0/data
 suffix: .jsonl.zst
 id: uuid
 text: text
+language: eng_Latn
+tags: [math]
 #
 megatron-lm:
   default:
@@ -21,6 +23,10 @@ release:
     pack: flat
     sample: full
     shard: 64md
+#
+nemo-curator:
+  default:
+    input: uuid
 #
 uuid:
 #

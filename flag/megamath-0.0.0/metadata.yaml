@@ -1,9 +1,10 @@
-name: Mega math
-catalogue: finemath/0.0.0/data
-tokenizer: /scratch/project_465002530/users/pyysalos/tokenizers/openeurollm/tokenizer-256k
+name: MegaMath
+catalogue: megamath/0.0.0/data
 suffix: .jsonl.zst
 id: uuid
 text: text
+language: eng_Latn
+tags: [math]
 #
 release:
   default:

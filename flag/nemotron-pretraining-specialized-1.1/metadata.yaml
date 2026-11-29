@@ -1,9 +1,10 @@
-name: Nemotron pretrainint specialized v1.1
+name: Nemotron Pretraining Specialized v1.1
 huggingface: https://huggingface.co/datasets/nvidia/Nemotron-Pretraining-Specialized-v1.1
-tokenizer: /scratch/project_465002530/users/pyysalos/tokenizers/openeurollm/tokenizer-256k
 suffix: .jsonl.zst
 id: uuid
 text: text
+language: eng_Latn
+tags: synthetic
 #
 release:
   default:
@@ -13,6 +14,11 @@ release:
     pack: flat
     sample: full
     shard: 193md
+  Nemotron-Pretraining-Code-Concepts:
+  Nemotron-Pretraining-Economics:
+  Nemotron-Pretraining-Formal-Logic:
+  Nemotron-Pretraining-Multiple-Choice:
+  Nemotron-Pretraining-Unconditional-Algorithmic:
 #
 nemo-curator:
   default:

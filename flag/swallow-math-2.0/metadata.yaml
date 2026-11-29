@@ -1,9 +1,10 @@
-name: swallow math
+name: Swallow Math 2.0
 catalogue: swallow-math/0.0.0/data
-tokenizer: /scratch/project_465002530/users/pyysalos/tokenizers/openeurollm/tokenizer-256k
 suffix: .jsonl.zst
 id: uuid
 text: text
+language: eng_Latn
+tags: [math]
 #
 release:
   default:

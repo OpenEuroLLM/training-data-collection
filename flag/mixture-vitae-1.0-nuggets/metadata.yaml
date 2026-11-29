@@ -1,8 +1,8 @@
-name: Mixture Vitae 1.0 Nuggets
-tokenizer: /scratch/project_465002530/users/pyysalos/tokenizers/openeurollm/tokenizer-256k
+name: Mixture Vitae 1.0
 id: id
 text: text
 suffix: .jsonl.zst
+language: eng_Latn
 #
 release:
   default:
@@ -14,21 +14,31 @@ release:
     shard: 77md
   "business:business":
   "fineweb:fineweb":
+    tags: [web]
   "formatted_text:formatted_text":
   "law:law":
   "math:dart-math":
+    tags: [math]
   "math:math":
+    tags: [math]
   "math:math_word_problems":
+    tags: [math]
   "math:prism_math":
+    tags: [math]
   "nemo_maga:maga":
   "nemo_maga:nemo":
   "nemo_maga:nemo_science_math":
+    tags: [math]
   "nemo_maga:stackexchange":
   "news:news":
   "science_tech:arxiv":
+    tags: [science]
   "science_tech:peS2o":
+    tags: [science]
   "science_tech:pubmed":
+    tags: [science]
   "science_tech:science_tech":
+    tags: [science]
   "software:ling-coder-dpo":
   "software:ling-coder-sft":
   "software:ling-coder-syntheticqa":
@@ -45,7 +55,9 @@ release:
   "synthetic_instruct:os-q2":
   "synthetic_instruct:ring-lite-sft":
   "wiki:multi-wiki":
+    tags: [wiki]
   "wiki:wiki":
+    tags: [wiki]
   "youtube:multi-youtube":
   "youtube:youtube":
 #

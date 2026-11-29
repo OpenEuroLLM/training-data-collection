@@ -1,9 +1,10 @@
-name: swallow code 2.0
+name: Swallow Code 2.0
 catalogue: /0.0.0/data
-tokenizer: /scratch/project_465002530/users/pyysalos/tokenizers/openeurollm/tokenizer-256k
 suffix: .jsonl.zst
 id: uuid
 text: text
+language: none
+tags: [code]
 #
 release:
   default:

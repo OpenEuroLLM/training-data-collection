@@ -1,9 +1,10 @@
-name: Agent Trove
+name: AgentTrove
 huggingface: https://huggingface.co/datasets/open-thoughts/AgentTrove
-tokenizer: /scratch/project_465002530/users/pyysalos/tokenizers/openeurollm/tokenizer-256k
 suffix: .jsonl.zst
 id: uuid
 text: text
+language: eng_Latn
+tags: [agentic, synthetic]
 #
 release:
   default:

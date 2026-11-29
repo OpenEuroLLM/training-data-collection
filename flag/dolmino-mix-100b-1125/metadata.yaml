@@ -1,9 +1,9 @@
-name: Dolmino mix 100b 1125
+name: Dolmino Mix 1125
 huggingface: https://huggingface.co/datasets/allenai/dolma3_dolmino_mix-100B-1125
-tokenizer: /scratch/project_465002530/users/pyysalos/tokenizers/openeurollm/tokenizer-256k
 suffix: .jsonl.zst
 id: id
 text: text
+language: eng_Latn
 #
 release:
   default:
@@ -16,22 +16,33 @@ release:
 #
   ingredient2-code-meta-reasoning:
     shard: 67md
+    tags: [reasoning]
   ingredient2-cranecode:
     shard: 82md
+    language: none
+    tags: [code]
   ingredient2-cranemath:
     shard: 105md
+    tags: [math]
   ingredient2-dolmino-math:
     shard: 177md
+    tags: [math]
   ingredient2-megamatt:
     shard: 158md
+    tags: [math]
   ingredient2-omr-rewrite-fullthoughts:
     shard: 32md
+    tags: [reasoning]
   ingredient2-program_verifiable:
     shard: 77md
+    tags: [reasoning]
   ingredient2-stack_edu-fim:
     shard: 112md
+    language: none
+    tags: [code]
   ingredient2-tinymath-mind:
     shard: 160md
+    tags: [math]
 #
 openeurollm:
 #

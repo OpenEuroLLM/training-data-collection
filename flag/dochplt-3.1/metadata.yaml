@@ -1,5 +1,4 @@
-name: Doc HPLT 3.1
-tokenizer: /scratch/project_465002530/users/pyysalos/tokenizers/openeurollm/tokenizer-256k
+name: DocHPLT 3.1
 suffix: .jsonl.zst
 parallel:
   source:

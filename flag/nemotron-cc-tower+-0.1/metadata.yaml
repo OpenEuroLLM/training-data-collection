@@ -1,9 +1,10 @@
-name: Tower+ Translations of Nemotron-CC 0.1
+name: MultiSynt/MT
 catalogue: nemotron-cc-tower+/0.1/parallel
-tokenizer: /scratch/project_465002530/users/pyysalos/tokenizers/openeurollm/tokenizer-256k
 suffix: .jsonl.zst
 text: text
 id: warc_record_id
+language: ~([a-z]{3}_[A-Z][a-z]{3})
+tags: [mt]
 #
 release:
   default:

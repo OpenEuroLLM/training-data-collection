@@ -1,8 +1,10 @@
-name: AgentThrove 0.0 pure
+name: AgentTrove
 huggingface: https://huggingface.co/datasets/open-thoughts/AgentTrove
 suffix: .jsonl.zst
 id: uuid
 text: text
+language: eng_Latn
+tags: [agentic, synthetic]
 #
 megatron-lm:
   default:
