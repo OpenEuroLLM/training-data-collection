@@ -1,0 +1,33 @@
+{
+  "files": 3,
+  "bytes": 183089023026,
+  "documents": 188029542,
+  "segments": 20459469439,
+  "tokens": 251813406082,
+  "characters": 741689501350,
+  "time": 263740.44011354446,
+  "errors": 0,
+  "tokenizer": "openeurollm/tokenizer-256k",
+  "keys": {
+    "required": [
+      "text",
+      "id"
+    ],
+    "optional": [
+      "max_stars_count",
+      "size",
+      "hexsha",
+      "chain_length",
+      "max_stars_repo_name",
+      "avg_line_length",
+      "license",
+      "repo_name",
+      "lang",
+      "path",
+      "alphanum_fraction",
+      "max_stars_repo_path",
+      "ext",
+      "max_stars_repo_licenses"
+    ]
+  }
+}

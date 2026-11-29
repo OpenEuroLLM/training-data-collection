@@ -3,7 +3,7 @@
 # -*- coding: utf-8; -*-
 
 #
-# rclone --config ~/rclone.conf lsjson \
+# rclone lsjson \
 #   --recursive --files-only --no-mimetype --hash \
 #   lumi-465002530-private:baby-collection \
 # | ./etc/manifest.py > manifest.json
