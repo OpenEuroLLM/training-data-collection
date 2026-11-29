@@ -345,7 +345,7 @@ def main():
 
     if arguments.format == "md":
       s = totals["s"]; r = totals["r"]; b = totals["b"];
-      print("| **Total** | | {:,} | {:,} | {:.1f} | {:,} | {:.1f} | {:.1f} |\n"
+      print("| **Total** | | {:,} | {:,} | {:.1f} | {:,} | {:.1f} | {:.2f} |\n"
             "".format(s, r, r / s * 100, b, b / r * 100,
                       b / arguments.horizon * 100));
       
