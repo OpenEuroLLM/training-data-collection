@@ -1,4 +1,6 @@
 name: Fine Opus Filtered 0.4
+huggingface: https://huggingface.co/datasets/MaLA-LM/FineOPUS-Filtered-Stage4
+licenses: [ODC-By-1.0]
 suffix: .jsonl.zst
 #
 parallel:

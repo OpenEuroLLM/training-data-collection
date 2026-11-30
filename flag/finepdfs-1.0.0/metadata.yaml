@@ -1,4 +1,6 @@
 name: FinePDFs 1.0
+huggingface: https://huggingface.co/datasets/HuggingFaceFW/finepdfs
+licenses: [ODC-By-1.0]
 catalogue: finepdfs/1.0.0/data
 suffix: .jsonl.zst
 id: id

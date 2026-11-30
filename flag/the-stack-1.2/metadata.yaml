@@ -1,4 +1,6 @@
 name: The Stack v1.2
+huggingface: https://huggingface.co/datasets/bigcode/the-stack
+licenses: [unknown]
 catalogue: the-stack/1.2/data
 suffix: .jsonl.zst
 id: hexsha

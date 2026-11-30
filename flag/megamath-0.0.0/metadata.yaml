@@ -1,4 +1,6 @@
 name: MegaMath
+huggingface: https://huggingface.co/datasets/IFM/MegaMath
+licenses: [ODC-By-1.0]
 catalogue: megamath/0.0.0/data
 suffix: .jsonl.zst
 id: uuid

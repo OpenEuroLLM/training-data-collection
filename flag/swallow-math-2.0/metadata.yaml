@@ -1,4 +1,6 @@
 name: Swallow Math 2.0
+huggingface: https://huggingface.co/datasets/tokyotech-llm/swallow-math-v2
+licenses: [Apache-2.0]
 catalogue: swallow-math/0.0.0/data
 suffix: .jsonl.zst
 id: uuid

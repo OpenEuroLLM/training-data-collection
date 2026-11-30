@@ -1,4 +1,6 @@
 name: Swallow Code 2.0
+huggingface: https://huggingface.co/datasets/tokyotech-llm/swallow-code-v2
+licenses: [Apache-2.0]
 catalogue: /0.0.0/data
 suffix: .jsonl.zst
 id: uuid

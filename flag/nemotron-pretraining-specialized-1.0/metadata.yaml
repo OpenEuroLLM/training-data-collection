@@ -1,10 +1,11 @@
 name: Nemotron Pretraining Specialized v1
 huggingface: https://huggingface.co/datasets/nvidia/Nemotron-Pretraining-Specialized-v1
+licenses: [CC-BY-4.0, CC-BY-SA-4.0]
 suffix: .jsonl.zst
 id: uuid
 text: text
 language: eng_Latn
-tags: synthetic
+tags: [synthetic]
 #
 release:
   default:

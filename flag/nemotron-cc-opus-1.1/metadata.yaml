@@ -1,4 +1,5 @@
 name: MultiSynt/MT
+licenses: [CC0-1.0]
 catalogue: nemotron-cc-opus/1.1/openeurollm
 suffix: .jsonl.zst
 text: text

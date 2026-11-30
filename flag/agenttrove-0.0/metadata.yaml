@@ -1,5 +1,6 @@
 name: AgentTrove
 huggingface: https://huggingface.co/datasets/open-thoughts/AgentTrove
+licenses: [Apache-2.0]
 suffix: .jsonl.zst
 id: uuid
 text: text

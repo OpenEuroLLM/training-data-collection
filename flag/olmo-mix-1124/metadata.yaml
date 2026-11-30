@@ -1,5 +1,6 @@
 name: OLMo 2 (November 2024) Pretraining Set
 huggingface: allenai/olmo-mix-1124
+licenses: [ODC-By-1.0]
 commit: 99ee6aa
 suffix: .jsonl.zst
 text: text

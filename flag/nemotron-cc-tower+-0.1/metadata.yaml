@@ -1,4 +1,5 @@
 name: MultiSynt/MT
+licenses: [CC0-1.0]
 catalogue: nemotron-cc-tower+/0.1/parallel
 suffix: .jsonl.zst
 text: text

@@ -1,4 +1,6 @@
 name: FineWiki
+huggingface: https://huggingface.co/datasets/HuggingFaceFW/finewiki
+licenses: [CC-BY-SA-4.0]
 catalogue: finewiki/0.0.0
 suffix: .jsonl.zst
 id: id

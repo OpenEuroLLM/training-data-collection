@@ -1,4 +1,5 @@
 name: StarCoder Training Dataset 0.0.0
+licenses: [unknown]
 catalogue: starcoder/0.0.0/data
 suffix: .jsonl.zst
 id: id

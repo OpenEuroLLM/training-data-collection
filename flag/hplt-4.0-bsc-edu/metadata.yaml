@@ -1,4 +1,5 @@
 name: HPLT 4.0
+licenses: [CC0-1.0]
 catalogue: hplt/4.0
 suffix: .jsonl.zst
 text: text

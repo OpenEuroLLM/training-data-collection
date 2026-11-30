@@ -1,5 +1,6 @@
 name: DCLM Baseline 1.0
 catalogue: dclm/1.0/baseline
+licenses: [CC-BY-SA-4.0]
 suffix: .jsonl.zst
 text: text
 id: metadata.WARC-Record-ID

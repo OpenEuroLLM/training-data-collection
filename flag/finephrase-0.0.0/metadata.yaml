@@ -1,4 +1,6 @@
 name: FinePhrase
+huggingface: https://huggingface.co/datasets/HuggingFaceFW/finephrase
+licenses: [ODC-By-1.0]
 catalogue: finephrase/0.0.0/data
 suffix: .jsonl.zst
 id: id

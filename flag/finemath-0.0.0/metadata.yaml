@@ -1,5 +1,6 @@
 name: FineMath
 catalogue: finemath/0.0.0/data
+licenses: [ODC-By-1.0]
 suffix: .jsonl.zst
 id: uuid
 text: text

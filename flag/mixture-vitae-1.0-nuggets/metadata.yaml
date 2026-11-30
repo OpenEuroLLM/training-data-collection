@@ -1,4 +1,6 @@
 name: Mixture Vitae 1.0
+huggingface: https://huggingface.co/datasets/ontocord/MixtureVitae-v1-decontaminated
+licenses: [unknown]
 id: id
 text: text
 suffix: .jsonl.zst

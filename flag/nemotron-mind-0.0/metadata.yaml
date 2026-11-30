@@ -1,5 +1,6 @@
 name: Nemotron mind
 huggingface: https://huggingface.co/datasets/nvidia/Nemotron-MIND
+licenses: [CC-BY-4.0]
 suffix: .jsonl.zst
 id: Document ID
 text: Text

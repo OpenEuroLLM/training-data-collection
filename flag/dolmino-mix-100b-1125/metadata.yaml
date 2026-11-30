@@ -1,5 +1,6 @@
 name: Dolmino Mix 1125
 huggingface: https://huggingface.co/datasets/allenai/dolma3_dolmino_mix-100B-1125
+licenses: [ODC-By-1.0]
 suffix: .jsonl.zst
 id: id
 text: text
