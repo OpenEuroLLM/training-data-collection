@@ -14,7 +14,7 @@ clean:
 	find . -name .\*.counts.json | xargs rm;
 	find . -name .\*.md5 | xargs rm;
 
-prelude/stable.csv: prelude/stable.txt etc/plan.py
+prelude/stable.csv: prelude/stable.txt ../flag/etc/plan.py
 	( \
 	  cd ..; \
 	  ./flag/etc/plan.py --horizon 8e12 --normalize --budget --format , \
