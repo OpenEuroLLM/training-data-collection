@@ -17,7 +17,7 @@ gle: Irish: gle_Latn
 hrv: Croatian: hrv_Latn
 hun: Hungarian: hun_Latn
 ita: Italian: ita_Latn
-lvs: Latvian: lav_Latn lvs_ltg Latn_Latn
+lvs: Latvian: lav_Latn lvs_ltg ltg_Latn
 lit: Lithuanian: lit_Latn
 mlt: Maltese: mlt_Latn
 nld: Dutch: nld_Latn
