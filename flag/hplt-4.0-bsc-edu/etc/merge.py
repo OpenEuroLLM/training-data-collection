@@ -2,6 +2,10 @@
 
 # -*- coding: utf-8; -*-
 
+#
+# ./etc/merge.py --threshold 2e6 etc/shards.txt > etc/merges.2m.txt
+#
+
 import argparse;
 from functools import cmp_to_key;
 import glob;
@@ -31,6 +35,7 @@ def main():
   parser = argparse.ArgumentParser(description = "Optimize BSC-edu Scores for HPLT 4.0");
   parser.add_argument("--root", type=str, default="/scratch/project_465002530/training/collection");
   parser.add_argument("--horizon", type = lambda _: int(float(_)), default = 3e12);
+  parser.add_argument("--threshold", type = lambda _: int(float(_)), default = 150000);
   parser.add_argument("--calibrate", type = lambda _: float(_), default = 1);
   parser.add_argument("--quiet", action = "store_true", default = False);
   parser.add_argument("inputs", nargs = "+");
@@ -56,7 +61,7 @@ def main():
       entries.sort(key = itemgetter("bucket", "n"));
       i = 0;
       while i < len(entries) - 1:
-        if entries[i]["n"] < 150000:
+        if entries[i]["n"] < arguments.threshold:
           _ = entries[i + 1];
           _["n"] += entries[i]["n"];
           _["paths"] += entries[i]["paths"];

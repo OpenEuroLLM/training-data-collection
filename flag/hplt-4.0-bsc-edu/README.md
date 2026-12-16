@@ -42,5 +42,27 @@ For example, `cleanm/spa_Latn/merge_0001_37_text_document` is the result of merg
 tokens shards soft linked below `cleanm/spa_Latn/0001_37/`.
 In total, there were 38 merges, comprising 119 original token shards.
 
+```bash
+for i in */????_??; do
+  echo $i; d=$(dirname $i); f=$(basename $i);
+  python /scratch/project_465002530/users/stoepen/megatron-lm/tools/merge_datasets.py \
+    --input $i --output $d/merge_${f}_text_document;
+done
+```
+
 To complete the `cleanm` variant of this bite-sized HPLT 4.0 version, organized by BSC-edu scores, the
 original files that did not require merging were soft-linked from the parallel `clean/` directory tree.
+
+```bash
+for i in $(grep clean/ ../../../etc/shards.txt \
+           | grep -v eng_Latn/ | awk -F, '{ print $1; }'); do
+  i=${i##./};
+  if grep $i ../../../etc/merges.2m.txt > /dev/null; then true;
+  else
+    mkdir -p $(dirname $i);
+    for j in ../${i%%.info.json}*; do
+      ln -s ../$j $(dirname ${i##clean/});
+    done;
+  fi;
+done
+```
