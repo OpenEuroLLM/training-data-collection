@@ -35,7 +35,7 @@ def main():
     size = _["Size"];
     mtime = _["ModTime"];
     md5 = _["Hashes"]["md5"];
-    json.dump({"url": f"https://data.openeurollm.eu/prelude/flag/{path}",
+    json.dump({"url": f"https://data.openeurollm.eu/flag/{path}",
                "bucket": "flag-collection", "path": path,
                "size": size, "mtime": mtime, "md5": md5},
               sys.stdout, indent = None);
