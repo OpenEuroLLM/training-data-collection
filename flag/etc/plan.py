@@ -147,7 +147,7 @@ def main():
                 if _ is not None and len(_.groups()) >= 1:
                   language = _.group(1);
           if language in {"est_Latn", "ekk_Latn"}: language = "ekk_Latn";
-          elif language in {"lav_Latn", "lvs_Latn" "ltg_Latn"}: language = "lvs_Latn";
+          elif language in {"lav_Latn", "lvs_Latn"}: language = "lvs_Latn";
           elif language in {"sqi_Latn", "als_Latn"}: language = "als_Latn";
           elif language in {"nor_Latn", "nob_Latn"}: language = "nob_Latn";
           if language == "" and not arguments.quiet:
@@ -243,7 +243,7 @@ def main():
     elif arguments.format == "md":
       print("| **Dataset** | **Part** | **Source Tokens** | **Release Tokens** | **%**| **Token Budget** | **%** | **Share** |\n"
             "|-------------|----------|------------------:|-------------------:|-----:|-----------------:|------:|----------:|");
-    for path, data in mix.items():
+    for path, data in sorted(mix.items(), key = itemgetter(0)):
       if not data["active"]: continue;
       counts = data["counts"];
       if ("source" not in counts and "openeurollm" not in counts

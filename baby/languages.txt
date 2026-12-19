@@ -17,7 +17,7 @@ gle: Irish: gle_Latn
 hrv: Croatian: hrv_Latn
 hun: Hungarian: hun_Latn
 ita: Italian: ita_Latn
-lvs: Latvian: lav_Latn lvs_ltg ltg_Latn
+lvs: Latvian: lav_Latn lvs_ltg
 lit: Lithuanian: lit_Latn
 mlt: Maltese: mlt_Latn
 nld: Dutch: nld_Latn
@@ -34,6 +34,7 @@ swe: Swedish: swe_Latn
 cat: Catalan: cat_Latn
 eus: Basque: eus_Latn
 glg: Galician: glg_Latn
+ltg: Latgalian: ltg_Latn
 #
 # Candidate EU Members
 #
