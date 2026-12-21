@@ -1,6 +1,7 @@
 name: Tower+ Translations of Nemotron-CC 0.1
 huggingface: MultiSynt/MT-Nemotron-CC
 catalogue: nemotron-cc-tower+/0.1/parallel
+licenses: [CC0-1.0]
 suffix: .jsonl.zst
 text: text
 id: warc_record_id
