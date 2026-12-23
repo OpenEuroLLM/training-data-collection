@@ -488,15 +488,15 @@ or otherwise problematic material or if you would like to initiate a take-down
 request as a rights holder, please
 [submit an issue](https://github.com/OpenEuroLLM/training-data-collection/issues/new/choose)
 on this repository.
-Alternatively, please contact the data management team for the consortium
-at
-[openeurollm-data@ufal.mff.cuni.cz](mailto:openeurollm-data@ufal.mff.cuni.cz).
+Alternatively, please feel free to contact the data management team for the
+consortium at
+[openeurollm-datasets@ufal.mff.cuni.cz](mailto:openeurollm-datasets@ufal.mff.cuni.cz).
 
 Redistribution of the `baby` data collection comprises what are called
 the `release/` files (the result of resampling, filtering, masking, and packing),
 the underlying `contamination/` and `pii/` annotations, as well as the actual
 binary token shards in [Megatron-LM](https://github.com/NVIDIA/Megatron-LM) format.
-The total data volume is around 55 terabytes (of which a little more than 70%
+The total data volume is around 50 terabytes (of which a little more than 70%
 corresponds to token binaries).
 It is recommended to only retrieve the subset of files necessary for a specific
 purpose.
@@ -803,6 +803,51 @@ tokenization.
 | [`https://data.openeurollm.eu/prelude/baby/starcoder-0.0.0/release/shard_0001.jsonl.zst`](https://data.openeurollm.eu/prelude/baby/starcoder-0.0.0/release/shard_0001.jsonl.zst) | 79,472,911,202 |
 | [`https://data.openeurollm.eu/prelude/baby/starcoder-0.0.0/release/shard_0002.jsonl.zst`](https://data.openeurollm.eu/prelude/baby/starcoder-0.0.0/release/shard_0002.jsonl.zst) | 51,257,371,969 |
 </details>
+
+## Copyright & Opt-Out Policy
+
+OpenEuroLLM is committed to complying with applicable European Union copyright
+and related rights legislation, in accordance with Article~53(1)(c) of
+the EU AI Act (Regulation 2024/1689, and in particular to identifying and
+respecting reservations of rights concerning text and data mining (TDM)
+pursuant to Article 4(3) of the (EU) 2019/790 Directive (2019/790). 
+To this end, OpenEuroLLM has taken technical measures aimed at identifying and
+excluding from its training datasets content subject to applicable, explicitly
+expressed reservations of rights.
+
+The majority of the third-party web datasets used for model training originate
+from Common Crawl (CC), whose crawling protocol is designed to respect access
+restrictions expressed through the Robots Exclusion Protocol (`robots.txt`).
+For additional web-derived datasets from the Horizon Europe HPLT initiative
+(HPLT~3.0 and 4.0), which also incorporate crawl data made available by the
+Internet Archive (IA), OpenEuroLLM has collaborated with the HPLT consortium to
+implement additional filtering mechanisms based on historical `robots.txt`
+records. 
+A conservative approach to opt-out filtering has been adopted, taking into
+account the union of all available `robots.txt` captures throughout the
+duration of each relevant Internet Archive wide crawl, typically spanning
+several years.
+This approach also considers the union of exclusion directives
+applicable to the CC or IA crawlers, as well as wildcard directives applicable
+to all crawlers.
+
+This precautionary approach aims to minimize the risk of overlooking potential
+rights reservations arising from differences in crawler-specific directives or
+changes in access restrictions over time.
+Consequently, the filtering process is designed to exclude not only content
+subject to restrictions at the time of collection, but also content for which
+such restrictions were subsequently introduced and captured within the relevant
+crawl period.
+
+OpenEuroLLM recognises that the identification of rights reservations in
+large-scale, heterogeneous third-party datasets presents technical limitations.
+The consortium is committed to reviewing and, where appropriate, updating its
+data governance and filtering practices in light of technological developments,
+evolving standards for machine-readable rights reservations, and applicable
+regulatory guidance.
+Further information on the provenance and composition of the training datasets
+is provided through the `metadata.yaml` files for each dataset and the
+background references they point to.
 
 ## Data Packing
 
