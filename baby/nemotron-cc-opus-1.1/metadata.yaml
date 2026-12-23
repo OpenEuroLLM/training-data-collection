@@ -1,6 +1,7 @@
 name: OPUS Translations of Nemotron-CC 1.1
 huggingface: Helsinki-NLP/nemotron-cc-translated
 catalogue: nemotron-cc-opus/1.1/openeurollm
+licenses: [CC0-1.0]
 suffix: .jsonl.gz
 text: text
 id: warc_record_id
