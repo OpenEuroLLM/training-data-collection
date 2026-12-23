@@ -1,8 +1,8 @@
-# OpenEuroLLM Training Data Collection for Prelude 9B
+# OpenEuroLLM `Baby` Training Data Collection for Prelude 9B
 
 This directory documents the training data mix for the first OpenEuroLLM
 production model, [Prelude 9B](https://huggingface.co/openeurollm/prelude-base),
-which was internally codenamed `baby`.
+which was internally codenamed `Baby`.
 For transparency and replicability, the full and exact training data
 is made publicly available (see below).
 Further, the full software stack and exact recipes for training data
@@ -33,9 +33,9 @@ The Prelude base model further has undergone a stage of context extension.
 Overall, pretraining drew data for [35 distinct languages](languages.txt) (or
 38 language variants, when distinguishing Latgalian vs. Latvian, the two
 written standards for Norwegian, and Serbian in either Cyrillic or Latin
-scripts) plus some code and math from the `baby` data collection (this
+scripts) plus some code and math from the `Baby` data collection (this
 directory).
-The first stage used training data from the `baby` data collection (this
+The first stage used training data from the `Baby` data collection (this
 directory).
 Conversely, annealing and context extension availed themselves of data
 from the newer
@@ -483,7 +483,7 @@ i.e. contamination and PII annotations and the file organization of the data
 collection, under the
 [Creative Commons CC0](https://creativecommons.org/share-your-work/public-domain/cc0/) license 
 
-If you consider that the `baby` training data collection includes legally
+If you consider that the `Baby` training data collection includes legally
 or otherwise problematic material or if you would like to initiate a take-down
 request as a rights holder, please
 [submit an issue](https://github.com/OpenEuroLLM/training-data-collection/issues/new/choose)
@@ -492,7 +492,7 @@ Alternatively, please feel free to contact the data management team for the
 consortium at
 [openeurollm-datasets@ufal.mff.cuni.cz](mailto:openeurollm-datasets@ufal.mff.cuni.cz).
 
-Redistribution of the `baby` data collection comprises what are called
+Redistribution of the `Baby` data collection comprises what are called
 the `release/` files (the result of resampling, filtering, masking, and packing),
 the underlying `contamination/` and `pii/` annotations, as well as the actual
 binary token shards in [Megatron-LM](https://github.com/NVIDIA/Megatron-LM) format.
@@ -853,12 +853,12 @@ background references they point to.
 
 Overall design principles and some terminology are documented through
 the [general description of OpenEuroLLM training data collections](https://github.com/OpenEuroLLM/training-data-collection/blob/main/README.md).
-The `baby` data collection is the first implementation of this approach,
+The `Baby` data collection is the first implementation of this approach,
 where the majority of processing parameters already are made explicit through
 per-dataset `metadata.yaml` files, but some configuration aspects merely
 reflect default settings (at the time) of the software involved.
 For the central tool, the OpenEuroLLM Training Data Packer, in its
-[`baby` release version](https://github.com/OpenEuroLLM/training-data-packer/tree/baby)
+[`Baby` release version](https://github.com/OpenEuroLLM/training-data-packer/tree/baby)
 was used.
 
 Packing takes three inputs for each dataset: the source data, PII annotations,
@@ -879,4 +879,5 @@ Finally, packing combines the source data and annotations, normalizes
 key field names (`text` and `ìd`), removes contaminated documents,
 masks PII matches, samples to target token budgets, and merges the
 `release/` data into suitably sized shards.
-The resulting files served as input to [tokenization](https://github.com/OpenEuroLLM/tokenizer/tree/main/baby-tokenization).
+The resulting files then served as input to
+[tokenization](https://github.com/OpenEuroLLM/tokenizer/tree/main/baby-tokenization).
