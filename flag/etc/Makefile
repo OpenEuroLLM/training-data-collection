@@ -34,3 +34,10 @@ starcoder-0.0.0/counts/release.json: starcoder-0.0.0/counts/*/release.json
 clean:
 	find . -name .\*.counts.json | xargs rm;
 	find . -name .\*.md5 | xargs rm;
+
+sonata/stable.csv: sonata/stable.txt etc/plan.py
+	( \
+	  cd ..; \
+	  ./flag/etc/plan.py --horizon 12e12 --normalize --budget --format , \
+	    flag/sonata/stable.txt | ( IFS= read -r head; echo $${head}; sort ) \
+	) > $@;
