@@ -91,6 +91,7 @@ def main():
     sys.exit(0);
 
   mix = dict();
+  sets = dict();
   if arguments.test or arguments.budget or arguments.finepdfs or arguments.sample:
     pattern = re.compile(r"(0\.[0-9]+)[ \t](.+)$")
     filter = None;
@@ -135,13 +136,14 @@ def main():
             if not arguments.quiet:
               print("plan.py(): no metadata for {}/{}."
                     "".format(dataset, part), file = sys.stderr);
+            sys.exit(1);
           else:
             with open(metadata, encoding = "utf-8") as _:
               metadata = yaml.safe_load(_);
               language = metadata.get("language", None);
               if language is None:
                 if "release" in metadata and part in metadata["release"]:
-                  language = metadata["release"][part].get("language", "none");
+                  language = metadata["release"][part].get("language", None);
               elif language.startswith("~"):
                 _ = re.search(language[1:], part);
                 if _ is not None and len(_.groups()) >= 1:
@@ -150,17 +152,42 @@ def main():
           elif language in {"lav_Latn", "lvs_Latn"}: language = "lvs_Latn";
           elif language in {"sqi_Latn", "als_Latn"}: language = "als_Latn";
           elif language in {"nor_Latn", "nob_Latn"}: language = "nob_Latn";
-          if language == "" and not arguments.quiet:
-            print("plan.py(): no language for {}/{}."
-                    "".format(dataset, part), file = sys.stderr);
+          if language is None or language == "":
+            language = "none";
+            if not arguments.quiet:
+              print("plan.py(): no language for {}/{}."
+                      "".format(dataset, part), file = sys.stderr);
 
           counts = summarize_counts(path, arguments.counts);
           active = True if filter is None or filter.search(path) else False;
+          tags = summarize_tags(metadata, dataset, part);
+          if not arguments.quiet and not "name" in metadata:
+            print("plan.py(): no name for {}/{}."
+                  "".format(dataset, part), file = sys.stderr);
+            
+          name = metadata.get("name", "");
           mix[path] = {"dataset": dataset, "part": part, "language": language,
-                       "tags": summarize_tags(metadata, dataset, part),
-                       "ratio": ratio, "active": active,
+                       "tags": tags, "name": name, "ratio": ratio, "active": active,
                        "counts": counts};
-
+          if active:
+#            source = Counter(counts["openeurollm"] if "openeurollm" in counts else counts["source"]);
+#            source.pop("keys");
+            release = Counter(counts["release"]);
+            release.pop("keys");
+            language = language.replace("-eng_Latn", "");
+            language = language.replace("eng_Latn-", "");
+            if name not in sets:
+              sets[name] = {"dataset": dataset,
+                            "parts": 1, "languages": {language}, "tags": tags,
+#                            "source": source,
+                            "release": release};
+            else:
+              sets[name]["parts"] += 1;
+              sets[name]["languages"].add(language);
+              sets[name]["tags"] |= tags;
+#              sets[name]["source"].update(source);
+              sets[name]["release"].update(release);
+              
   if arguments.normalize:
     total = sum(_["ratio"] for _ in mix.values());
     if total != 1:
@@ -371,6 +398,35 @@ def main():
       b = sum(_["b"] for _ in languages.values());
       print("| **Total** | **{:,}** | **{:,}** | **{:.1f}** | **{:,}** | **{:.1f}** | **{:.1f}** |"
             "".format(s, r, r / s * 100, b, b / r * 100, b / n * 100));
+    elif arguments.format == "tex":
+      total = {"parts": 0, "languages": set(), "tokens": 0};
+      unique = {"parts": 0, "languages": set(), "tokens": 0};
+      for name in sorted(sets):
+        _ = sets[name];
+        if "none" in _["languages"]: _["languages"].remove("none");
+        total["parts"] += _["parts"];
+        total["languages"] |= _["languages"];
+        total["tokens"] += _["release"]["tokens"];
+        dataset = _["dataset"];
+        if not "-nuggets" in dataset and not "-pure" in dataset and not "-bsc-edu" in dataset:
+          unique["parts"] += _["parts"];
+          unique["languages"] |= _["languages"];
+          unique["tokens"] += _["release"]["tokens"];
+        print("  {} & {} & {} & {} & {:,}B\\\\"
+              "".format(name, _["parts"], len(_["languages"]),
+                        ", ".join(sorted(_["tags"])),
+#                        _["source"]["tokens"],
+                        round(_["release"]["tokens"] / 1e9)));
+      print("  \\midrule\n  {} & {} & {} &  & {:,}B\\\\"
+            "".format("\\textbf{Total}",
+                      total["parts"], len(total["languages"]),
+                      round(total["tokens"] / 1e9)));
+      if unique["tokens"] != total["tokens"]:
+        print("  {} & {} & {} &  & {:,}B\\\\"
+              "".format("\\textbf{Unique}",
+                        unique["parts"], len(unique["languages"]),
+                        round(unique["tokens"] / 1e9)));
+      print(sorted(total["languages"]), file = sys.stderr);
     sys.exit(0);
 
   if arguments.finepdfs:
