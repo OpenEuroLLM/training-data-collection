@@ -1,4 +1,4 @@
-name: AgentTrove
+name: AgentTrove Pure
 huggingface: https://huggingface.co/datasets/open-thoughts/AgentTrove
 licenses: [Apache-2.0]
 suffix: .jsonl.zst

@@ -5,6 +5,7 @@ commit: 99ee6aa
 suffix: .jsonl.zst
 text: text
 id: id
+language: eng_Latn
 #
 release:
   default:
@@ -18,8 +19,10 @@ release:
 #   --budget datamix.txt | grep -v sample:
 #
   arxiv:
+    tags: [science]
     shard: 18md
   pes2o:
+    tags: [science]
     shard: 64md
 #
 nemo-curator:

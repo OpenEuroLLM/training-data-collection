@@ -1,6 +1,9 @@
 name: DocHPLT 3.1
 licenses: [CC0-1.0]
 suffix: .jsonl.zst
+language: ~([a-z]{3}_[A-Z][a-z]{3}-[a-z]{3}_[A-Z][a-z]{3})
+tags: [parallel]
+#
 parallel:
   source:
     text: src_text

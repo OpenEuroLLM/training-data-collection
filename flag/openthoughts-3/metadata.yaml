@@ -4,6 +4,8 @@ licenses: [Apache-2.0]
 suffix: .jsonl.zst
 id: uuid
 text: text
+language: eng_Latn;
+tags: [reasoning, synthetic]
 #
 release:
   default:

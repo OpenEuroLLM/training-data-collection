@@ -4,6 +4,8 @@ licenses: [CC-BY-4.0]
 suffix: .jsonl.zst
 id: Document ID
 text: Text
+language: eng_Latn
+tags: [math, synthetic]
 #
 release:
   default:

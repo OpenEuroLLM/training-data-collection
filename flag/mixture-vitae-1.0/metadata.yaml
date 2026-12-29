@@ -4,6 +4,8 @@ licenses: [TOS]
 id: id
 text: text
 suffix: .jsonl.zst
+language: eng_Latn
+tags: [web, math, science, wiki]
 #
 release:
   default:
