@@ -1,4 +1,4 @@
-name: Nemotron mind
+name: Nemotron Mind
 huggingface: https://huggingface.co/datasets/nvidia/Nemotron-MIND
 licenses: [CC-BY-4.0]
 suffix: .jsonl.zst
