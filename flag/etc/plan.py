@@ -57,6 +57,7 @@ def main():
   parser.add_argument("--format", type = str, default = "plain");
   parser.add_argument("--test", action = "store_true", default = False);
   parser.add_argument("--sum", action = "store_true", default = False);
+  parser.add_argument("--ratios", action = "store_true", default = False);
   parser.add_argument("--budget", action = "store_true", default = False);
   parser.add_argument("--sample", action = "store_true", default = False);
   parser.add_argument("--finepdfs", action = "store_true", default = False);
@@ -91,7 +92,6 @@ def main():
     sys.exit(0);
 
   mix = dict();
-  sets = dict();
   if arguments.test or arguments.budget or arguments.finepdfs or arguments.sample:
     pattern = re.compile(r"(0\.[0-9]+)[ \t](.+)$")
     filter = None;
@@ -169,24 +169,29 @@ def main():
           mix[path] = {"dataset": dataset, "part": part, "language": language,
                        "tags": tags, "name": name, "ratio": ratio, "active": active,
                        "counts": counts};
-          if active:
-#            source = Counter(counts["openeurollm"] if "openeurollm" in counts else counts["source"]);
-#            source.pop("keys");
-            release = Counter(counts["release"]);
-            release.pop("keys");
-            language = language.replace("-eng_Latn", "");
-            language = language.replace("eng_Latn-", "");
-            if name not in sets:
-              sets[name] = {"dataset": dataset,
-                            "parts": 1, "languages": {language}, "tags": tags,
-#                            "source": source,
-                            "release": release};
-            else:
-              sets[name]["parts"] += 1;
-              sets[name]["languages"].add(language);
-              sets[name]["tags"] |= tags;
-#              sets[name]["source"].update(source);
-              sets[name]["release"].update(release);
+    sets = dict();
+    for _ in mix.values():
+      if not _["active"]: continue
+      counts = _["counts"];
+#      source = Counter(counts["openeurollm"] if "openeurollm" in counts else counts["source"]);
+#      source.pop("keys");
+      release = Counter(counts["release"]);
+      release.pop("keys");
+      language = _["language"].replace("-eng_Latn", "");
+      language = language.replace("eng_Latn-", "");
+      name = _["name"];
+      if name not in sets:
+        sets[name] = {"dataset": _["dataset"],
+                      "parts": 1, "languages": {language}, "tags": _["tags"],
+#                      "source": source,
+                      "release": release, "ratio": _["ratio"]};
+      else:
+        sets[name]["parts"] += 1;
+        sets[name]["languages"].add(language);
+        sets[name]["tags"] |= _["tags"];
+#        sets[name]["source"].update(source);
+        sets[name]["release"].update(release);
+        sets[name]["ratio"] += _["ratio"];
               
   if arguments.normalize:
     total = sum(_["ratio"] for _ in mix.values());
@@ -401,8 +406,9 @@ def main():
     elif arguments.format == "tex":
       total = {"parts": 0, "languages": set(), "tokens": 0};
       unique = {"parts": 0, "languages": set(), "tokens": 0};
-      for name in sorted(sets):
-        _ = sets[name];
+      for name, _ in sorted(sets.items(),
+                            key = lambda _: _[1]["ratio"] if arguments.ratios else _[0],
+                            reverse = arguments.ratios):
         if "none" in _["languages"]: _["languages"].remove("none");
         total["parts"] += _["parts"];
         total["languages"] |= _["languages"];
@@ -412,6 +418,7 @@ def main():
           unique["parts"] += _["parts"];
           unique["languages"] |= _["languages"];
           unique["tokens"] += _["release"]["tokens"];
+#        print("  {} & {} & {} & {} & {:,}B & {:,.1f}\\%\\\\"
         print("  {} & {} & {} & {} & {:,}B\\\\"
               "".format(name, _["parts"], len(_["languages"]),
                         ", ".join(sorted(_["tags"])),
@@ -423,10 +430,12 @@ def main():
                       round(total["tokens"] / 1e9)));
       if unique["tokens"] != total["tokens"]:
         print("  {} & {} & {} &  & {:,}B\\\\"
-              "".format("\\textbf{Unique}",
+              "".format("\\textbf{Original}",
                         unique["parts"], len(unique["languages"]),
                         round(unique["tokens"] / 1e9)));
       print(sorted(total["languages"]), file = sys.stderr);
+#      print(sum(_["ratio"] for _ in sets.values()));
+
     sys.exit(0);
 
   if arguments.finepdfs:
